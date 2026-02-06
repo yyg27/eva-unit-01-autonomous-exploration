@@ -1,0 +1,11 @@
+<launch>
+  <param name="robot_description" command="$(find xacro)/xacro $(find eva_unit_01)/urdf/eva_unit_01.urdf.xacro" />
+  
+  <include file="$(find turtlebot3_gazebo)/launch/turtlebot3_world.launch"/>
+
+  <include file="$(find turtlebot3_slam)/launch/turtlebot3_slam.launch">
+    <arg name="slam_methods" value="gmapping"/>
+  </include>
+
+  <node pkg="eva_unit_01" type="eva_auto_explorer.py" name="eva_explorer" output="screen"/>
+</launch>
